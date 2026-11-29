@@ -99,10 +99,10 @@ nav a:hover span{border-bottom-style:solid;border-bottom-color:#1F1F1F}
 @keyframes lf-ring{0%{opacity:.5;transform:scale(.85)}70%{opacity:0;transform:scale(1.45)}100%{opacity:0}}
 .lf-flow-pulse{stroke-dasharray:9 91;stroke-dashoffset:100;animation:lf-flowdash 3.2s linear infinite}
 @keyframes lf-flowdash{to{stroke-dashoffset:0}}
-@media (min-width:1100px){.lf-page{display:grid !important;max-width:none !important;padding-left:72px !important;padding-right:72px !important;grid-template-columns:minmax(200px,1fr) minmax(0,800px) minmax(200px,1fr);justify-content:stretch;column-gap:0 !important}.lf-page>header.lf-side{grid-column:1;grid-row:1;justify-self:start;width:152px}.lf-page>main{grid-column:2;grid-row:1;max-width:none !important}.lf-page>.lf-topright{grid-column:3;grid-row:1;justify-self:end}}
+@media (min-width:1100px){.lf-page{display:grid !important;max-width:1440px !important;margin:0 auto !important;padding-left:56px !important;padding-right:56px !important;grid-template-columns:200px minmax(0,1fr);justify-content:stretch;column-gap:0 !important}.lf-page>header.lf-side{grid-column:1;grid-row:1;justify-self:start;width:152px}.lf-page>main{grid-column:2;grid-row:1;max-width:none !important}.lf-page>.lf-topright{display:none !important}}
 /* Frame: live Bay Area time, top-right, level with the name. Wide screens only. */
 .lf-topright{display:none}
-@media (min-width:1100px){.lf-topright{display:block;position:sticky;top:80px;font-size:14px;line-height:22px;white-space:nowrap}.lf-topright a{display:inline-flex;align-items:center;gap:6px;color:#6E6A66}.lf-topright a:hover,.lf-topright a[aria-current]{color:#1F1F1F}.lf-nav-resume{display:none !important}}
+@media (min-width:1100px){.lf-topright{display:block;position:sticky;top:80px;font-size:14px;line-height:22px;white-space:nowrap}.lf-topright a{display:inline-flex;align-items:center;gap:6px;color:#6E6A66}.lf-topright a:hover,.lf-topright a[aria-current]{color:#1F1F1F}.lf-nav-resume{display:block !important}}
 
 .lf-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:#7FB7A4;box-shadow:0 0 0 3px rgba(127,183,164,.18)}
 .lf-labstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -175,6 +175,29 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 /* The intro is the page's main statement: larger, first half dark, the rest grey. */
 .lf-intro{margin:0;max-width:800px;font-weight:400;font-size:clamp(21px,calc(1.6vw + 1px),23px);line-height:1.36;letter-spacing:-0.02em;color:#1F1F1F;text-wrap:pretty}
 .lf-intro span{color:#8A857F}
+@media (min-width:1100px){
+.lf-page{max-width:1440px !important;margin:0 auto !important;padding-left:56px !important;padding-right:56px !important;grid-template-columns:200px minmax(0,1fr) !important}
+.lf-page>.lf-topright{display:none !important}
+.lf-nav-resume{display:block !important}
+.lf-page>header.lf-side{margin-bottom:calc(-1 * max(300px, 100vh - 106px))}
+.lf-colophon{margin-top:40px !important}
+}
+/* Fuller layout (>=1100px): work tiles in two columns, IDBridge beside the Lab grid. */
+@media (min-width:1100px){
+.lf-askrow{padding-left:200px;box-sizing:border-box}
+.lf-page>main{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px !important;row-gap:24px !important;align-items:start}
+.lf-page>main>*{grid-column:1 / -1}
+.lf-page>main>.lf-work{display:contents !important}
+.lf-work>h2{grid-column:1 / -1;margin-top:20px !important}
+.lf-work>.lf-tile{grid-column:auto;padding-bottom:8px !important}
+.lf-work>h2,.lf-work>.lf-tile{animation:lf-rv .8s cubic-bezier(.23,1,.32,1) .24s both}
+.lf-page>main>.lf-labcell{grid-column:auto;padding-top:0 !important}
+.lf-intro{max-width:860px !important;text-wrap:balance !important;font-size:clamp(28px,2.5vw,36px) !important;line-height:1.2 !important;letter-spacing:-.03em !important}
+.lf-labzoom{zoom:.4}
+}
+@media (min-width:1280px){.lf-labzoom{zoom:.47}}
+@media (min-width:1400px){.lf-labzoom{zoom:.53}}
+@media (prefers-reduced-motion:reduce){.lf-work>h2,.lf-work>.lf-tile{animation:none !important}}
 </style>
 </helmet>
 <div style="position: relative; background: #ffffff; color: #1F1F1F; font-family: 'PP Neue Montreal', 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 24px; letter-spacing: -0.02em">
@@ -205,12 +228,11 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <main style="flex: 1 1 400px; min-width: 0; max-width: 800px; display: flex; flex-direction: column; gap: 28px">
 
 <section class="lf-rv lf-prof" aria-label="About Laney">
-<div class="lf-pb"><p class="lf-pb-label">Product Designer <i aria-hidden="true">&#183;</i> Available for full-time roles</p>
-<h1 class="lf-intro">Growth-minded product designer <span>connecting strategy, product and craft from 0&nbsp;to&nbsp;1.</span></h1>
+<div class="lf-pb"><h1 class="lf-intro">Growth-minded product designer <span>connecting strategy, product and craft from 0&nbsp;to&nbsp;1.</span></h1>
 <p class="lf-recent">Recent work with <span class="lf-pk">NVIDIA</span>, <span class="lf-pk">MyShake</span>, <span class="lf-pk">Sensitel</span>, <span class="lf-pk">Eximlabs</span></p></div>
 </section>
 
-<section class="lf-rv" aria-label="Selected work" style="display: flex; flex-direction: column; gap: 20px; padding-top: 12px; animation-delay: 0.24s">
+<section class="lf-rv lf-work" aria-label="Selected work" style="display: flex; flex-direction: column; gap: 20px; padding-top: 12px; animation-delay: 0.24s">
 <h2 style="margin: 0; font-weight: 400; font-size: 15px; line-height: 24px; color: #1F1F1F">Selected work</h2>
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
 <button type="button" class="lf-tile" onClick="{{ p.open }}" aria-label="{{ p.aria }}" style="display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 0 0 20px; border: 0; background: none; cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit">
@@ -230,7 +252,7 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 </sc-for>
 </section>
 
-<section class="lf-rv" aria-label="Experiments from the Lab" style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; animation-delay: 0.32s">
+<section class="lf-rv lf-labcell" aria-label="Experiments from the Lab" style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; animation-delay: 0.32s">
 <div class="lf-labstrip">
 <a href="/lab#exp-1" class="lf-labtile " aria-label="Lab experiment: Read more, read less"><span class="lf-labframe"><span class="lf-labzoom"><dc-import name="ReadMore" preview="{{ true }}" hint-size="100%,300px"></dc-import></span></span></a>
 <a href="/lab#exp-2" class="lf-labtile " aria-label="Lab experiment: Shape-shifting loader"><span class="lf-labframe"><span class="lf-labzoom"><dc-import name="Loader" preview="{{ true }}" hint-size="100%,300px"></dc-import></span></span></a>
@@ -255,7 +277,7 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(255, 255, 255, 0.8) 100%)"></div>
 </div>
 
-<div data-ask-dock="1" style="position: fixed; left: 0; right: 0; bottom: 20px; z-index: 11; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.23,1,.32,1)">
+<div data-ask-dock="1" class="lf-askrow" style="position: fixed; left: 0; right: 0; bottom: 20px; z-index: 11; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.23,1,.32,1)">
 <button type="button" data-ask="1" aria-haspopup="dialog" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; line-height: 22px; letter-spacing: inherit; color: #3F6C9B">
 <span style="border-bottom: 1px dotted #3F6C9B">Ask LLManey</span>
 </button>
