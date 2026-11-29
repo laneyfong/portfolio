@@ -168,6 +168,8 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 .lf-pb h2{margin:0 0 8px;font-weight:400;font-size:15px;line-height:24px;color:#1F1F1F}
 .lf-pb p{margin:0;max-width:600px;font-size:15px;line-height:24px;color:#6E6A66;text-wrap:pretty}
 .lf-pb p+p{margin-top:4px}
+.lf-pb .lf-recent{margin-top:14px}
+.lf-pb-label i{font-style:normal;color:#A8A39D;margin:0 4px}
 .lf-pk{color:#1F1F1F}
 .lf-pb .lf-pb-label{margin:0 0 8px;font-weight:400;font-size:15px;line-height:24px;color:#1F1F1F}
 /* The intro is the page's main statement: larger, first half dark, the rest grey. */
@@ -203,16 +205,12 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <main style="flex: 1 1 400px; min-width: 0; max-width: 800px; display: flex; flex-direction: column; gap: 28px">
 
 <section class="lf-rv lf-prof" aria-label="About Laney">
-<div class="lf-pb"><p class="lf-pb-label">Product Designer</p>
-<h1 class="lf-intro">I reduce cognitive overload in AI and complex&nbsp;products, <span>building experiences people trust and return to, from 0&nbsp;to&nbsp;1.</span></h1></div>
-<div class="lf-pb"><h2>Current</h2>
-<p>Designing <span class="lf-pk">Scout</span>, an AI QA agent, with <span class="lf-pk">NVIDIA</span></p>
-<p>M.S. HCI at UC Santa Cruz &#183; open to full-time roles</p></div>
-<div class="lf-pb"><h2>Past</h2>
-<p><span class="lf-pk">MyShake</span>, <span class="lf-pk">Sensitel</span>, <span class="lf-pk">Eximlabs</span>, <span class="lf-pk">Mind Coffee</span></p></div>
+<div class="lf-pb"><p class="lf-pb-label">Product Designer <i aria-hidden="true">&#183;</i> Available for full-time roles</p>
+<h1 class="lf-intro">I reduce cognitive overload in AI and complex&nbsp;products, <span>building experiences people trust and return to, from 0&nbsp;to&nbsp;1.</span></h1>
+<p class="lf-recent">Recent work with <span class="lf-pk">NVIDIA</span>, <span class="lf-pk">MyShake</span>, <span class="lf-pk">Sensitel</span>, <span class="lf-pk">Eximlabs</span></p></div>
 </section>
 
-<section class="lf-rv" aria-label="Selected work" style="display: flex; flex-direction: column; gap: 20px; padding-top: 28px; animation-delay: 0.24s">
+<section class="lf-rv" aria-label="Selected work" style="display: flex; flex-direction: column; gap: 20px; padding-top: 12px; animation-delay: 0.24s">
 <h2 style="margin: 0; font-weight: 400; font-size: 15px; line-height: 24px; color: #1F1F1F">Selected work</h2>
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
 <button type="button" class="lf-tile" onClick="{{ p.open }}" aria-label="{{ p.aria }}" style="display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 0 0 20px; border: 0; background: none; cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit">
