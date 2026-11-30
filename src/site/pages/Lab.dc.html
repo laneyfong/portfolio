@@ -69,6 +69,7 @@ nav a:hover span{border-bottom-style:solid;border-bottom-color:#1F1F1F}
 @media (min-width:1100px){.lf-topright{display:block;position:sticky;top:80px;font-size:14px;line-height:22px;white-space:nowrap}.lf-topright a{display:inline-flex;align-items:center;gap:6px;color:#6E6A66}.lf-topright a:hover,.lf-topright a[aria-current]{color:#1F1F1F}.lf-nav-resume{display:block !important}}
 @media (min-width:1100px){.lf-dockrow{display:grid !important;max-width:1440px !important;margin:0 auto !important;padding-left:56px !important;padding-right:56px !important;grid-template-columns:200px minmax(0,1fr);justify-content:stretch;column-gap:0 !important}.lf-dockrow>div:last-child{max-width:none !important}}
 @media (min-width:821px){.lf-side{height:calc(100vh - 106px);min-height:300px;box-sizing:border-box;z-index:12}}
+@media (min-width:821px){.lf-sheet aside.lf-side{height:auto;min-height:100vh;position:relative}}
 .lf-sbsig{display:block;height:46px;width:auto;margin:0 0 4px 0;transform:rotate(30deg);transform-origin:center;opacity:.9;pointer-events:none;user-select:none}
 .lf-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#8C8782;transition:color .2s ease,background-color .2s ease}
 .lf-ic:hover,.lf-ic:focus-visible{color:#1F1F1F;background:#F3F2F0}
@@ -287,6 +288,17 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 </div>
 </sc-for>
 </div>
+
+<sc-if value="{{ cur.hasTests }}" hint-placeholder-val="{{ false }}">
+<div class="lf-rv" style="display: flex; flex-direction: column; gap: 10px; animation-delay: 0.42s">
+<h3 style="margin: 0; font-weight: 500; font-size: 15px; line-height: 1.5; color: #1F1F1F">What I’d test with merchants</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ cur.tests }}" as="t" hint-placeholder-count="4">
+<li style="padding: 11px 0; border-top: 1px solid #E9E6E2"><div style="color: #1F1F1F">{{ t.k }}</div><div style="color: #6E6A66">{{ t.v }}</div></li>
+</sc-for>
+</ol>
+</div>
+</sc-if>
 </aside>
 
 <div style="box-sizing: border-box; flex: 999 1 420px; min-width: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3.5vw, 56px); background: rgba(247, 247, 246, 0.35)">
@@ -435,7 +447,13 @@ rows: [
 { k: 'Status', v: 'Working' },
 { k: 'Year', v: '2026' }
 ],
-span: 'span 2', ratio: '820 / 752'
+span: 'span 2', ratio: '820 / 752',
+tests: [
+{ k: 'Do they trust it?', v: 'Ask owners what a budget should get them before they see the estimate, then whether the range feels believable.' },
+{ k: 'Do they understand it?', v: 'Ask them to explain, in their own words, what the curve means for their spend.' },
+{ k: 'Do they feel in control?', v: 'See where they set the budget, and whether the guardrail line changes how comfortable they feel.' },
+{ k: 'Did it hold up?', v: 'After a week, compare the estimate with the orders they got, and see whether they keep, raise or lower their budget.' }
+]
 }
 ];
 var n = DATA.length;
@@ -456,6 +474,8 @@ isRm: d.live === 'rm',
 isLd: d.live === 'ld',
 isNav: d.live === 'nav',
 isAd: d.live === 'ad',
+hasTests: !!(d.tests && d.tests.length),
+tests: d.tests || [],
 plainTile: d.live !== 'rm' && d.live !== 'ld' && d.live !== 'nav' && d.live !== 'ad',
 noImg: !d.img && !d.live,
 aria: 'Open ' + d.title,
