@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ad budget, in plain words — live prototype</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:transparent}
+.ab{box-sizing:border-box;width:100%;min-height:300px;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(120% 90% at 50% 30%,#FFFFFF 0%,#F2F5F1 52%,#E9EEE8 100%);border-radius:10px;font-family:'PP Neue Montreal','Neue Montreal','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1F1F1F;letter-spacing:-.01em}
+.ab-preview{pointer-events:none;user-select:none}
+.ab-card{box-sizing:border-box;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;padding:20px 22px 18px;background:#FFFFFF;border-radius:8px;box-shadow:0 1px 2px rgba(31,40,30,.05),0 12px 28px -16px rgba(31,40,30,.24)}
+.ab-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;line-height:18px}
+.ab-top span:first-child{color:#1F1F1F}
+.ab-top span:last-child{color:#A8A39D;text-align:right}
+.ab-amt{margin:-4px 0 0;font-size:32px;line-height:38px;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ab-amt small{font-size:15px;letter-spacing:-.01em;color:#6E6A66}
+.ab-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:0;background:transparent;cursor:pointer}
+.ab-range:focus{outline:none}
+.ab-range::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:linear-gradient(90deg,#5E9A6E var(--p),#E9E6E2 var(--p))}
+.ab-range::-moz-range-track{height:3px;border-radius:99px;background:#E9E6E2}
+.ab-range::-moz-range-progress{height:3px;border-radius:99px;background:#5E9A6E}
+.ab-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border:0;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 1px rgba(31,31,31,.08),0 2px 6px rgba(31,31,31,.18);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.ab-range::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 1px rgba(31,31,31,.08),0 2px 6px rgba(31,31,31,.18)}
+.ab-range:active::-webkit-slider-thumb{transform:scale(1.1)}
+.ab-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #3F6C9B}
+.ab-range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #3F6C9B}
+.ab-scale{display:flex;justify-content:space-between;margin-top:-8px;font-size:11px;line-height:16px;color:#A8A39D}
+.ab-res{display:flex;flex-direction:column;border-top:1px solid #E9E6E2}
+.ab-row{display:block;padding:8px 0;border-bottom:1px solid #E9E6E2;font-size:14px;line-height:20px;color:#6E6A66;font-variant-numeric:tabular-nums}
+.ab-row b{font-weight:400;color:#1F1F1F}
+.ab-chartwrap{position:relative;height:80px}
+.ab-chart{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.ab-note{min-height:18px;margin-top:-6px;font-size:12px;line-height:18px;color:#6E6A66}
+.ab-guard{font-size:12px;line-height:18px;color:#6E6A66}
+.ab-foot{margin-top:-4px;font-size:11px;line-height:16px;color:#A8A39D}
+</style>
+</helmet>
+<div class="ab {{ rootCls }}" aria-hidden="{{ hidden }}">
+<div class="ab-card">
+<div class="ab-top"><span id="ab-label">Weekly ad budget</span><span>Little Saigon Kitchen</span></div>
+<p class="ab-amt" aria-hidden="true">${{ amt }} <small>/ week</small></p>
+<input class="ab-range" type="range" min="25" max="300" step="5" value="{{ budget }}" onChange="{{ onSlide }}" aria-labelledby="ab-label" aria-valuetext="{{ valText }}" tabindex="{{ tab }}" style="--p: {{ pct }}%">
+<div class="ab-scale" aria-hidden="true"><span>$25</span><span>$300</span></div>
+<div class="ab-res" aria-live="polite">
+<div class="ab-row">About <b>{{ reach }}</b> people nearby see&nbsp;you</div>
+<div class="ab-row">Usually <b>{{ orders }}</b> extra orders</div>
+<div class="ab-row">Roughly <b>{{ cost }}</b> per extra order</div>
+</div>
+<div class="ab-chartwrap">
+<svg class="ab-chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="{{ chartLabel }}">
+<rect x="{{ bandX }}" y="0" width="{{ bandW }}" height="80" rx="3" fill="#5E9A6E" fill-opacity="0.09"></rect>
+<line x1="0" y1="79.5" x2="300" y2="79.5" stroke="#E9E6E2" stroke-width="1"></line>
+<path d="{{ area }}" fill="#5E9A6E" fill-opacity="0.07"></path>
+<path d="{{ curve }}" fill="none" stroke="#5E9A6E" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<line x1="{{ dotX }}" y1="{{ dotY }}" x2="{{ dotX }}" y2="80" stroke="#5E9A6E" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"></line>
+</svg>
+<span aria-hidden="true" style="position: absolute; left: {{ dotPct }}%; top: {{ dotYPct }}%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 2px #5E9A6E, 0 2px 6px rgba(31, 31, 31, 0.16)"></span>
+</div>
+<div class="ab-note" aria-live="polite">{{ note }}</div>
+<div class="ab-guard">You'll never pay more than ${{ amt }} this week · Pause or change anytime</div>
+<sc-if value="{{ live }}" hint-placeholder-val="{{ true }}"><div class="ab-foot">Illustrative numbers for a design exploration, not real data.</div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preview":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+// Made-up model with diminishing returns: reach and orders grow slower than spend,
+// so each extra dollar buys a little less and the cost per order rises gently.
+abReach(b) { return 5615 * (1 - Math.exp(-b / 160)); }
+abOrders(b) { return 34.4 * (1 - Math.exp(-b / 120)); }
+componentDidMount() {
+var self = this;
+this._abReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (!(this.props && this.props.preview)) return;
+if (this._abReduce) { this.setState({ abTarget: 75, abShown: 75 }); return; }
+var t0 = null;
+var step = function (ts) {
+if (t0 === null) t0 = ts;
+var t = ((ts - t0) / 8000) % 1;
+var b = 110 - 70 * Math.cos(t * Math.PI * 2);
+self.setState({ abTarget: b, abShown: b });
+self._abLoop = requestAnimationFrame(step);
+};
+this._abLoop = requestAnimationFrame(step);
+}
+componentWillUnmount() { cancelAnimationFrame(this._abLoop); cancelAnimationFrame(this._abEase); }
+abSet(v) {
+var self = this;
+var st = this.state || {};
+var from = typeof st.abShown === 'number' ? st.abShown : 75;
+cancelAnimationFrame(this._abEase);
+if (this._abReduce) { this.setState({ abTarget: v, abShown: v }); return; }
+this.setState({ abTarget: v });
+var t0 = null;
+var tick = function (ts) {
+if (t0 === null) t0 = ts;
+var p = Math.min(1, (ts - t0) / 250);
+var e = 1 - Math.pow(1 - p, 3);
+self.setState({ abShown: from + (v - from) * e });
+if (p < 1) self._abEase = requestAnimationFrame(tick);
+};
+this._abEase = requestAnimationFrame(tick);
+}
+renderVals() {
+var self = this;
+var st = this.state || {};
+var preview = !!(this.props && this.props.preview);
+var target = typeof st.abTarget === 'number' ? st.abTarget : 75;
+var b = typeof st.abShown === 'number' ? st.abShown : target;
+var MIN = 25, MAX = 300, LO = 50, HI = 120;
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function r50(n) { return Math.round(n / 50) * 50; }
+var reach = this.abReach(b), ord = this.abOrders(b);
+var oLo = Math.max(1, Math.floor(ord * 0.76)), oHi = Math.max(oLo + 1, Math.ceil(ord * 1.24));
+var cMid = b / ord, cLo = Math.max(1, Math.floor(cMid * 0.88)), cHi = Math.max(cLo + 1, Math.ceil(cMid * 1.2));
+// chart
+var yMax = this.abOrders(MAX) * 1.12;
+function X(v) { return (v - MIN) / (MAX - MIN) * 300; }
+function Y(v) { return 78 - (self.abOrders(v) / yMax) * 72; }
+var pts = [];
+for (var v = MIN; v <= MAX; v += 5) pts.push(X(v).toFixed(1) + ',' + Y(v).toFixed(1));
+var curve = 'M' + pts.join(' L');
+var shownAmt = Math.round((preview ? b : target) / 5) * 5;
+var inBand = b >= LO && b <= HI;
+return {
+live: !preview,
+hidden: preview ? 'true' : 'false',
+tab: preview ? '-1' : '0',
+rootCls: preview ? 'ab-preview' : '',
+budget: String(Math.round(target / 5) * 5),
+amt: String(shownAmt),
+pct: ((target - MIN) / (MAX - MIN) * 100).toFixed(2),
+valText: shownAmt + ' dollars per week',
+reach: fmt(r50(reach * 0.86)) + '–' + fmt(r50(reach * 1.14)),
+orders: oLo + '–' + oHi,
+cost: '$' + cLo + '–' + cHi,
+curve: curve,
+area: curve + ' L300,80 L0,80 Z',
+bandX: X(LO).toFixed(1), bandW: (X(HI) - X(LO)).toFixed(1),
+dotX: X(b).toFixed(1), dotY: Y(b).toFixed(1),
+dotPct: (X(b) / 3).toFixed(2),
+dotYPct: (Y(b) / 80 * 100).toFixed(2),
+chartLabel: 'Extra orders rise with budget but flatten out. The best value is between $' + LO + ' and $' + HI + ' a week.',
+note: inBand ? 'Good value: most of your budget turns into orders.' : (b > HI ? 'Above this, each extra dollar brings fewer orders.' : ''),
+onSlide: function (e) { self.abSet(parseFloat(e.target.value)); }
+};
+}
+}
+</script>
+</body>
+</html>
