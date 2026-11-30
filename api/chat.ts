@@ -47,7 +47,7 @@ CONTACT: Email: laneyrfong@gmail.com | LinkedIn: linkedin.com/in/laneyfong | Ava
 CURRENT ROLES (2026):
 - Campus Ambassador at Partiful
 - Product Growth and Design Intern at Sensitel
-- Product Designer (AI Agents Capstone) at NVIDIA
+- Product Designer at NVIDIA (UCSC HCI capstone project on AI agents)
 - Graduate Teaching Assistant at UC Santa Cruz (CT 110, ART 20L)
 
 PAST EXPERIENCE:
