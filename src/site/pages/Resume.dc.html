@@ -59,6 +59,9 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 .rs-table>section>div>div>div:last-child{text-align:right}
 }
 .rs-desc{margin:4px 0 0;font-size:14px;line-height:1.5;color:#8A857F;text-wrap:pretty}
+/* Scroll reveal: each section title and row rises in as it reaches the screen, staggered within a section. Armed by JS only when motion is allowed. */
+html[data-rsrev] .rs-rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.23,1,.32,1) var(--d,0s),transform .9s cubic-bezier(.23,1,.32,1) var(--d,0s)}
+html[data-rsrev] .rs-rv[data-in]{opacity:1;transform:none}
 </style>
 </helmet>
 <div class="lf-page" style="box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 80px clamp(20px, 5vw, 80px) 120px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 56px; row-gap: 32px; background: #ffffff; color: #1F1F1F; font-family: 'PP Neue Montreal', 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -0.02em">
@@ -109,6 +112,13 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E9E6E2; font-size: 15px; line-height: 1.4"><div style="flex: 1 1 220px; color: #1F1F1F">Dash</div><div style="flex: 2 1 260px; color: #6E6A66">DoorDash designathon<p class="rs-desc">An accountability pet that nudges college students toward healthier food delivery orders.</p></div><div style="color: #6E6A66">2023</div></div>
 </div>
 </section>
+<section aria-label="Community" style="display: flex; flex-wrap: wrap; column-gap: 48px; row-gap: 4px; align-items: flex-start">
+<h2 style="flex: 0 0 200px; margin: 0; padding-top: 14px; font-weight: 400; font-size: 15px; line-height: 1.4; color: #6E6A66">Community</h2>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E9E6E2; font-size: 15px; line-height: 1.4"><div style="flex: 1 1 220px; color: #1F1F1F">UX@Berkeley</div><div style="flex: 2 1 260px; color: #6E6A66">Co-President, Internal<p class="rs-desc">Revamped club operations, lifting member retention 50%, and ran speaker series and workshops connecting 30+ students with design professionals.</p></div><div style="color: #6E6A66">2023–2024</div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E9E6E2; font-size: 15px; line-height: 1.4"><div style="flex: 1 1 220px; color: #1F1F1F">Partiful</div><div style="flex: 2 1 260px; color: #6E6A66">Campus Ambassador</div><div style="color: #6E6A66"></div></div>
+</div>
+</section>
 <section aria-label="Education" style="display: flex; flex-wrap: wrap; column-gap: 48px; row-gap: 4px; align-items: flex-start">
 <h2 style="flex: 0 0 200px; margin: 0; padding-top: 14px; font-weight: 400; font-size: 15px; line-height: 1.4; color: #6E6A66">Education</h2>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
@@ -157,6 +167,41 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
+componentDidMount() {
+if (!window.IntersectionObserver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+var els = [];
+var head = document.querySelector('.rs-head');
+if (head) { els.push([head, 0]); }
+var secs = document.querySelectorAll('.rs-table > section');
+for (var i = 0; i < secs.length; i++) {
+var h = secs[i].querySelector('h2');
+if (h) els.push([h, 0]);
+var rows = secs[i].querySelectorAll(':scope > div > div');
+for (var j = 0; j < rows.length; j++) els.push([rows[j], Math.min(j, 5) * 0.07]);
+}
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (!en.isIntersecting) return;
+// Reveal this one and everything above it, so a fast jump never leaves rows hidden.
+for (var k = 0; k < els.length; k++) {
+var el = els[k][0];
+if (!el.hasAttribute('data-in')) { el.setAttribute('data-in', ''); io.unobserve(el); }
+if (el === en.target) break;
+}
+});
+}, { threshold: 0 });
+els.forEach(function (pair) {
+pair[0].classList.add('rs-rv');
+pair[0].style.setProperty('--d', pair[1] + 's');
+io.observe(pair[0]);
+});
+document.documentElement.setAttribute('data-rsrev', '1');
+this._rsIo = io;
+}
+componentWillUnmount() {
+if (this._rsIo) this._rsIo.disconnect();
+document.documentElement.removeAttribute('data-rsrev');
+}
 renderVals() {
 return {};
 }
