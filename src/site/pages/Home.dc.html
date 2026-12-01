@@ -1035,7 +1035,7 @@ self.setState({ clip: st.from || 'inset(50% 50% 50% 50% round 6px)', menuOpen: f
 setTimeout(function () { self.setState({ open: -1 }); }, 700);
 },
 next: function () {
-// Feels like scrolling on: this project glides up and away, the next one rises in from below.
+// Feels like scrolling on: this project slides up off the screen while the next one comes up from below.
 var sc = document.querySelector('.lf-scroll');
 var go = function () {
 self.setState({ open: (open + 1) % n, clip: FULL, detail: 'tldr', menuOpen: false });
@@ -1045,15 +1045,23 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
 if (!sc || !sc.animate || still) { go(); return; }
 if (self._nexting) return;
 self._nexting = true;
-var out = sc.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-96px)', opacity: 0 }], { duration: 340, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' });
-out.onfinish = function () {
+// A still copy of the current page, laid over the top, so both can move at once.
+var snap = sc.cloneNode(true);
+snap.removeAttribute('class');
+snap.setAttribute('aria-hidden', 'true');
+Array.prototype.forEach.call(snap.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+snap.style.cssText = 'position: fixed; inset: 0; z-index: 21; overflow: hidden; background: #ffffff; pointer-events: none; box-shadow: 0 30px 60px rgba(31, 31, 31, 0.12)';
+var cs = getComputedStyle(sc);
+['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'color', 'fontFeatureSettings', 'webkitFontSmoothing'].forEach(function (k) { snap.style[k] = cs[k]; });
+document.body.appendChild(snap);
+snap.scrollTop = sc.scrollTop;
 go();
+var ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
 requestAnimationFrame(function () {
-var inn = sc.animate([{ transform: 'translateY(140px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-out.cancel();
-inn.onfinish = inn.oncancel = function () { self._nexting = false; };
+snap.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 800, easing: ease, fill: 'forwards' });
+var inn = sc.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 800, easing: ease });
+inn.onfinish = inn.oncancel = function () { if (snap.parentNode) snap.parentNode.removeChild(snap); self._nexting = false; };
 });
-};
 }
 });
 }
