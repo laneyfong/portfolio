@@ -1035,9 +1035,25 @@ self.setState({ clip: st.from || 'inset(50% 50% 50% 50% round 6px)', menuOpen: f
 setTimeout(function () { self.setState({ open: -1 }); }, 700);
 },
 next: function () {
-self.setState({ open: (open + 1) % n, clip: FULL, detail: 'tldr', menuOpen: false });
+// Feels like scrolling on: this project glides up and away, the next one rises in from below.
 var sc = document.querySelector('.lf-scroll');
+var go = function () {
+self.setState({ open: (open + 1) % n, clip: FULL, detail: 'tldr', menuOpen: false });
 if (sc) sc.scrollTop = 0;
+};
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!sc || !sc.animate || still) { go(); return; }
+if (self._nexting) return;
+self._nexting = true;
+var out = sc.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-96px)', opacity: 0 }], { duration: 340, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' });
+out.onfinish = function () {
+go();
+requestAnimationFrame(function () {
+var inn = sc.animate([{ transform: 'translateY(140px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+out.cancel();
+inn.onfinish = inn.oncancel = function () { self._nexting = false; };
+});
+};
 }
 });
 }
