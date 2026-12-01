@@ -204,6 +204,14 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 /* >=1100px: every work tile and the Lab grid wipe in on page load (not on scroll), so the second row is visible straight away. */
 @media (min-width:1100px) and (prefers-reduced-motion:no-preference){.lf-work>.lf-tile .lf-wipe,.lf-labcell .lf-labstrip{animation:lf-wipe 1.1s cubic-bezier(.23,1,.32,1) .3s both;animation-timeline:auto}}
 @media (prefers-reduced-motion:reduce){.lf-work>h2,.lf-work>.lf-tile{animation:none !important}}
+/* Each project scrolls in: the main card rises and unmasks, the two detail cards follow, then the caption. Armed by JS (html[data-lfrev]) only when motion is allowed. */
+html[data-lfrev] .lf-work>.lf-tile,html[data-lfrev] .lf-work>.lf-tile .lf-wipe{animation:none !important}
+html[data-lfrev] .lf-work>.lf-tile .lf-wipe{opacity:0;transform:translateY(64px) scale(.97);clip-path:inset(16% 0 0 0 round 6px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform 1.1s cubic-bezier(.23,1,.32,1),clip-path 1.1s cubic-bezier(.23,1,.32,1)}
+html[data-lfrev] .lf-work>.lf-tile .lf-bside{opacity:0;transform:translateY(80px);transition:opacity .8s cubic-bezier(.23,1,.32,1) .14s,transform 1.1s cubic-bezier(.23,1,.32,1) .14s}
+html[data-lfrev] .lf-work>.lf-tile .lf-bside+.lf-bside{transition-delay:.26s,.26s}
+html[data-lfrev] .lf-work>.lf-tile .lf-cap{opacity:0;transform:translateY(14px);transition:opacity .7s ease .34s,transform .9s cubic-bezier(.23,1,.32,1) .34s,color .3s ease}
+html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-wipe{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 6px)}
+html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-cap{opacity:1;transform:none}
 .lf-bcard{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:2.15/1}
 .lf-bcard>.lf-wipe{grid-row:1 / 3;aspect-ratio:auto !important;height:100%}
 .lf-bcard-flip{grid-template-columns:1fr 2fr}
@@ -754,6 +762,12 @@ window.__lfCamInstalled = true;
 var reduceMo = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 var camWatch = function () {
 var vh = window.innerHeight || 1;
+if (!reduceMo()) { document.documentElement.setAttribute('data-lfrev', '1'); } else { document.documentElement.removeAttribute('data-lfrev'); }
+var tiles = document.querySelectorAll('.lf-work > .lf-tile');
+for (var q = 0; q < tiles.length; q++) {
+var tr = tiles[q].getBoundingClientRect();
+if (tr.top < vh * 0.9 && tr.bottom > 0 && !tiles[q].hasAttribute('data-tin')) { tiles[q].setAttribute('data-tin', ''); }
+}
 var rows = document.querySelectorAll('.lf-screens');
 for (var j = 0; j < rows.length; j++) {
 var rr = rows[j].getBoundingClientRect();
