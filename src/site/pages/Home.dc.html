@@ -17,7 +17,11 @@ a{color:#6E6A66;text-decoration:none}a:hover{color:#1F1F1F}
 .lf-side{position:sticky;top:80px}
 .lf-rv{animation:lf-rv .8s cubic-bezier(.23,1,.32,1) both}
 @keyframes lf-rv{from{opacity:0;filter:blur(10px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
-.lf-tile{transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.lf-tile{transition:transform .4s cubic-bezier(.23,1,.32,1),opacity .45s ease,filter .45s ease}
+/* Spotlight: hovering (or tabbing to) a project keeps it sharp while the other projects dim and soften. */
+@media (hover:hover) and (pointer:fine){.lf-work:has(>.lf-tile:hover)>.lf-tile:not(:hover){opacity:.28;filter:blur(3px) saturate(.5)}}
+.lf-work:has(>.lf-tile:focus-visible)>.lf-tile:not(:focus-visible){opacity:.28;filter:blur(3px) saturate(.5)}
+@media (prefers-reduced-motion:reduce){.lf-work:has(>.lf-tile:hover)>.lf-tile:not(:hover),.lf-work:has(>.lf-tile:focus-visible)>.lf-tile:not(:focus-visible){filter:saturate(.5)}}
 .lf-tile img{transition:transform .6s cubic-bezier(.23,1,.32,1),filter .6s ease}
 .lf-tile:hover{transform:translateY(-3px)}
 .lf-tile:active{transform:translateY(-1px) scale(.996)}
