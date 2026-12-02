@@ -845,7 +845,7 @@ var EXTRA = {
 'MyShake': { vid: '/media/ms-tile-zoom4.mp4', poster: '/media/ms-tile-zoom5-poster.webp', heroVid: '/media/myshake-reel.mp4', heroSound: true, heroPoster: '/media/myshake-reel-poster.webp', heroAlt: 'MyShake reel: an earthquake alert, the old app’s seven taps, pinning and naming places, the new dashboard, the two alerts, and the result', bg: 'linear-gradient(180deg, #E0E9E5 0%, #C4D6CF 100%)', side: [
 { src: '/media/ms-feat-alert.webp', alt: 'Earthquake Alert with Drop, Cover, Hold On guidance', label: 'Early-warning alert', fit: 'feature' },
 { src: '/media/ms-feat-details.webp', alt: 'Earthquake details: magnitude, damage estimate and experience reports', label: 'Earthquake details', fit: 'feature' }] },
-'NVIDIA Scout': { bg: 'linear-gradient(180deg, #E9E6E0 0%, #D5CFC5 100%)', vid: '/media/nv-zoom2.mp4', poster: '/media/nv-zoom2-poster.webp', framed: true, vidRatio: '2400 / 1312', heroVid: '/media/scout-reel.mp4', heroPoster: '/media/scout-reel-poster.webp', heroRatio: '16 / 9', heroFull: true, heroBg: '#F3F5F8', heroAlt: 'Scout launch reel: Scout is asked to test a build log download, reproduces the failure in a live browser, saves a replay and files a Jira issue', side: [
+'NVIDIA Scout': { bg: 'linear-gradient(180deg, #E9E6E0 0%, #D5CFC5 100%)', vid: '/media/nv-zoom2.mp4', poster: '/media/nv-zoom2-poster.webp', framed: true, vidRatio: '2400 / 1312', heroVid: '/media/scout-reel.mp4', heroPoster: '/media/scout-reel-poster.webp', heroRatio: '16 / 9', heroFull: true, heroBg: '#F3F5F8', heroSound: true, heroAlt: 'Scout launch reel: Scout is asked to test a build log download, reproduces the failure in a live browser, saves a replay and files a Jira issue', side: [
 { src: '/media/sc-feat-activity.webp', alt: 'Activity log showing each step the agent took, with timestamps', label: 'Activity log', fit: 'feature' },
 { src: '/media/sc-feat-issues.webp', alt: 'File issues menu with Jira, GitHub and GitLab', label: 'File issues to Jira, GitHub, GitLab', fit: 'feature' }] },
 'IDBridge': { bg: 'linear-gradient(180deg, #E1E7EF 0%, #C8D3E0 100%)', shots: [
@@ -1059,7 +1059,7 @@ soundPressed: st.soundOn ? 'true' : 'false',
 soundText: st.soundOn ? 'Sound on' : 'Sound off',
 soundLabel: st.soundOn ? 'Turn sound off' : 'Turn sound on',
 toggleSound: function () {
-var v = document.querySelector('.lf-scroll video.lf-hero');
+var v = document.querySelector('.lf-scroll video.lf-hero, .lf-scroll .lf-hero video');
 if (!v) return;
 var on = !st.soundOn;
 v.muted = !on;
