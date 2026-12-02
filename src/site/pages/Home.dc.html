@@ -371,7 +371,7 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 
 <div style="overflow: hidden; border-radius: 8px; background: {{ cur.bg }}">
 <sc-if value="{{ cur.noVid }}" hint-placeholder-val="{{ true }}"><img class="lf-hero" src="{{ cur.img }}" alt="{{ cur.alt }}" style="display: block; width: 100%; height: auto"></sc-if>
-<sc-if value="{{ cur.hasFramed }}" hint-placeholder-val="{{ false }}"><div class="lf-hero" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2"><div style="width: 88%; aspect-ratio: {{ cur.heroRatio }}; overflow: hidden; border-radius: 10px; background: #F5F6F8; box-shadow: 0 1px 2px rgba(31, 31, 31, 0.06), 0 24px 60px rgba(31, 31, 31, 0.18)"><video src="{{ cur.heroVid }}" poster="{{ cur.heroPoster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="{{ cur.heroAlt }}" style="display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video></div></div></sc-if>
+<sc-if value="{{ cur.hasFramed }}" hint-placeholder-val="{{ false }}"><div class="lf-hero" style="display: flex; align-items: center; justify-content: center; aspect-ratio: {{ cur.heroBox }}"><div style="width: {{ cur.heroW }}; aspect-ratio: {{ cur.heroRatio }}; overflow: hidden; background: #F5F6F8; {{ cur.heroCard }}"><video src="{{ cur.heroVid }}" poster="{{ cur.heroPoster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="{{ cur.heroAlt }}" style="display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video></div></div></sc-if>
 <sc-if value="{{ cur.hasPlainVid }}" hint-placeholder-val="{{ false }}"><video class="lf-hero" src="{{ cur.vid }}" poster="{{ cur.poster }}" data-loop-start="{{ cur.loopStart }}" data-loop-end="{{ cur.loopEnd }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="{{ cur.alt }}" style="display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; pointer-events: none"></video></sc-if>
 </div>
 
@@ -839,7 +839,7 @@ var EXTRA = {
 'MyShake': { vid: '/media/ms-tile-zoom4.mp4', poster: '/media/ms-tile-zoom5-poster.webp', bg: 'linear-gradient(180deg, #E0E9E5 0%, #C4D6CF 100%)', side: [
 { src: '/media/ms-feat-alert.webp', alt: 'Earthquake Alert with Drop, Cover, Hold On guidance', label: 'Early-warning alert', fit: 'feature' },
 { src: '/media/ms-feat-details.webp', alt: 'Earthquake details: magnitude, damage estimate and experience reports', label: 'Earthquake details', fit: 'feature' }] },
-'NVIDIA Scout': { bg: 'linear-gradient(180deg, #E9E6E0 0%, #D5CFC5 100%)', vid: '/media/nv-zoom2.mp4', poster: '/media/nv-zoom2-poster.webp', framed: true, vidRatio: '2400 / 1312', heroVid: '/media/scout-reel.mp4', heroPoster: '/media/scout-reel-poster.webp', heroRatio: '16 / 9', heroAlt: 'Scout launch reel: Scout is asked to test a build log download, reproduces the failure in a live browser, saves a replay and files a Jira issue', side: [
+'NVIDIA Scout': { bg: 'linear-gradient(180deg, #E9E6E0 0%, #D5CFC5 100%)', vid: '/media/nv-zoom2.mp4', poster: '/media/nv-zoom2-poster.webp', framed: true, vidRatio: '2400 / 1312', heroVid: '/media/scout-reel.mp4', heroPoster: '/media/scout-reel-poster.webp', heroRatio: '16 / 9', heroFull: true, heroAlt: 'Scout launch reel: Scout is asked to test a build log download, reproduces the failure in a live browser, saves a replay and files a Jira issue', side: [
 { src: '/media/sc-feat-activity.webp', alt: 'Activity log showing each step the agent took, with timestamps', label: 'Activity log', fit: 'feature' },
 { src: '/media/sc-feat-issues.webp', alt: 'File issues menu with Jira, GitHub and GitLab', label: 'File issues to Jira, GitHub, GitLab', fit: 'feature' }] },
 'IDBridge': { bg: 'linear-gradient(180deg, #E1E7EF 0%, #C8D3E0 100%)', shots: [
@@ -864,7 +864,7 @@ bcardClass: 'lf-bcard' + (i % 2 === 1 ? ' lf-bcard-flip' : ''),
 cap: metaOf(c, 'Impact') || c.blurb,
 pill: [metaOf(c, 'Role'), metaOf(c, 'Timeline')].filter(Boolean).join(' \u00b7 '),
 bg: ex.bg || '#F3F3F1',
-hasVid: !!ex.vid, noVid: !ex.vid, hasFramed: !!(ex.vid && ex.framed), hasPlainVid: !!(ex.vid && !ex.framed), vidRatio: ex.vidRatio || '', vid: ex.vid || '', poster: ex.poster || '', heroVid: ex.heroVid || ex.vid || '', heroPoster: ex.heroPoster || ex.poster || '', heroRatio: ex.heroRatio || ex.vidRatio || '', heroAlt: ex.heroAlt || c.alt,
+hasVid: !!ex.vid, noVid: !ex.vid, hasFramed: !!(ex.vid && ex.framed), hasPlainVid: !!(ex.vid && !ex.framed), vidRatio: ex.vidRatio || '', vid: ex.vid || '', poster: ex.poster || '', heroVid: ex.heroVid || ex.vid || '', heroPoster: ex.heroPoster || ex.poster || '', heroRatio: ex.heroRatio || ex.vidRatio || '', heroAlt: ex.heroAlt || c.alt, heroBox: ex.heroFull ? (ex.heroRatio || ex.vidRatio) : '3 / 2', heroW: ex.heroFull ? '100%' : '88%', heroCard: ex.heroFull ? '' : 'border-radius: 10px; box-shadow: 0 1px 2px rgba(31, 31, 31, 0.06), 0 24px 60px rgba(31, 31, 31, 0.18)',
 loopStart: ex.loopStart != null ? String(ex.loopStart) : '', loopEnd: ex.loopEnd != null ? String(ex.loopEnd) : '',
 nextTitle: CASES[(i + 1) % n].title,
 open: function (e) {
