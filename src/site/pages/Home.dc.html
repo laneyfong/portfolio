@@ -184,13 +184,12 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 .lf-pb .lf-recent{margin-top:14px}
 .lf-pb-label i{font-style:normal;color:#A8A39D;margin:0 4px}
 .lf-pk{color:#1F1F1F}
-.lf-tldr{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:38px;padding:0 14px 0 5px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(31,31,31,.08),0 4px 14px rgba(31,31,31,.06);color:#1F1F1F;font:inherit;font-size:15px;line-height:1;cursor:pointer;transition:box-shadow .25s ease,transform .25s cubic-bezier(.23,1,.32,1)}
-.lf-tldr:hover{box-shadow:0 0 0 1px rgba(31,31,31,.12),0 8px 22px rgba(31,31,31,.1);transform:translateY(-1px)}
-.lf-tldr:active{transform:scale(.98)}
-.lf-tldr:focus-visible{outline:2px solid #3F6C9B;outline-offset:3px}
-.lf-tldr-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1F1F1F;color:#fff}
-.lf-tldr-ic svg{margin-left:1px}
-.lf-tldr-t{color:#8A857F;font-variant-numeric:tabular-nums}
+.lf-tldr{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;padding:0;border:0;background:none;color:#6E6A66;font:inherit;font-size:15px;line-height:24px;cursor:pointer}
+.lf-tldr>span:nth-child(2){color:#1F1F1F;border-bottom:1px dotted #A8A39D;transition:border-color .2s ease}
+.lf-tldr:hover>span:nth-child(2){border-bottom-color:#1F1F1F}
+.lf-tldr:focus-visible{outline:2px solid #3F6C9B;outline-offset:3px;border-radius:2px}
+.lf-tldr-ic{display:inline-grid;place-items:center;width:10px;color:#1F1F1F;transform:translateY(1px)}
+.lf-tldr-t{color:#A8A39D;font-variant-numeric:tabular-nums}
 .lf-introwrap{display:grid;transition:grid-template-rows .6s cubic-bezier(.23,1,.32,1)}
 .lf-introbox{position:relative;margin-top:20px;max-width:860px;aspect-ratio:3 / 2;border-radius:12px;overflow:hidden;background:#F6F5F3;box-shadow:0 0 0 1px rgba(31,31,31,.05)}
 @media (prefers-reduced-motion:reduce){.lf-introwrap{transition:none}}
@@ -313,7 +312,7 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 <section class="lf-rv lf-prof" aria-label="About Laney">
 <div class="lf-pb"><h1 class="lf-intro">Growth-minded product designer <span>building products people and businesses trust and come back to, from 0&nbsp;to&nbsp;1.</span></h1>
 <p class="lf-recent">Recent work with <span class="lf-pk">NVIDIA</span>, <span class="lf-pk">MyShake</span>, <span class="lf-pk">Sensitel</span>, <span class="lf-pk">Eximlabs</span></p>
-<button type="button" class="lf-tldr" onClick="{{ toggleIntro }}" aria-expanded="{{ introExpanded }}" aria-controls="lf-intro-player"><span class="lf-tldr-ic" aria-hidden="true"><sc-if value="{{ introClosed }}" hint-placeholder-val="{{ true }}"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L1.9.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></sc-if><sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></sc-if></span><span>{{ introLabel }}</span><span class="lf-tldr-t">0:49</span></button>
+<button type="button" class="lf-tldr" onClick="{{ toggleIntro }}" aria-expanded="{{ introExpanded }}" aria-controls="lf-intro-player"><span class="lf-tldr-ic" aria-hidden="true"><sc-if value="{{ introClosed }}" hint-placeholder-val="{{ true }}"><svg width="9" height="10" viewBox="0 0 10 12"><path d="M1.5 1.6v8.8l7-4.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></sc-if></span><span>{{ introLabel }}</span><span class="lf-tldr-t">0:49</span></button>
 <div id="lf-intro-player" class="lf-introwrap" style="grid-template-rows: {{ introRows }}"><div style="overflow: hidden; min-height: 0">
 <sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><div class="lf-introbox"><video class="lf-introv" src="/media/laney-intro.mp4" poster="/media/laney-intro-poster.webp" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="Laney Fong in 49 seconds: who I am, why me, and what I build" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
 <button type="button" class="lf-snd" onClick="{{ toggleIntroSound }}" aria-pressed="{{ introSoundPressed }}" aria-label="{{ introSoundLabel }}"><sc-if value="{{ introSoundOn }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></sc-if><sc-if value="{{ introSoundOff }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></sc-if><span>{{ introSoundText }}</span></button></div></sc-if>
