@@ -744,10 +744,35 @@ if (!rv.__lfStarted) { rv.__lfStarted = true; try { rv.currentTime = 0; } catch 
 if (rv.paused) { var rp = rv.play(); if (rp && rp.catch) rp.catch(function () {}); }
 } else if (seen <= 0.1 && !rv.paused) { rv.pause(); }
 }
+// Homepage cards: only one plays at a time. The hovered/focused card wins; otherwise the card most in
+// view (ties go to the one nearest the middle of the screen). Everything pauses while a case study is open.
+var cards = [].slice.call(document.querySelectorAll('.lf-work > .lf-tile, .lf-labstrip .lf-labtile'));
+var sheetOpen = !!document.querySelector('.lf-sheet');
+var best = null, bestScore = -1;
+if (!sheetOpen) {
+for (var c = 0; c < cards.length; c++) {
+var cr = cards[c].getBoundingClientRect();
+if (!cards[c].querySelector('video') || cr.height === 0) continue;
+var vis = Math.max(0, Math.min(cr.bottom, vh) - Math.max(cr.top, 0)) / Math.min(cr.height, vh);
+if (vis < 0.35) continue;
+var mid = Math.abs((cr.top + cr.bottom) / 2 - vh / 2) / vh;
+var score = vis - mid * 0.5 + (cards[c] === window.__lfActiveCard ? 2 : 0);
+if (score > bestScore) { bestScore = score; best = cards[c]; }
+}
+}
+for (var c2 = 0; c2 < cards.length; c2++) {
+var cvs = cards[c2].querySelectorAll('video');
+for (var q = 0; q < cvs.length; q++) {
+lfPrime(cvs[q]); cvs[q].__lfCard = true;
+if (cards[c2] === best) { if (cvs[q].paused) { var cp = cvs[q].play(); if (cp && cp.catch) cp.catch(function () {}); } }
+else if (!cvs[q].paused) cvs[q].pause();
+}
+}
 var vs = document.querySelectorAll('video[autoplay]');
 for (var i = 0; i < vs.length; i++) {
 var v = vs[i];
 lfPrime(v);
+if (v.__lfCard) continue;
 if (!v.paused) continue;
 var r = v.getBoundingClientRect();
 if (r.width === 0 || r.bottom < -200 || r.top > window.innerHeight + 200) continue;
@@ -759,6 +784,12 @@ lfKick();
 new MutationObserver(lfKick).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('scroll', lfKick, { capture: true, passive: true });
 document.addEventListener('touchstart', lfKick, { passive: true });
+var lfSetActive = function (e) {
+var t = e.target && e.target.closest ? e.target.closest('.lf-work > .lf-tile, .lf-labstrip .lf-labtile') : null;
+if (e.type === 'mouseover' || e.type === 'focusin') { if (t && t !== window.__lfActiveCard) { window.__lfActiveCard = t; lfKick(); } }
+else if (t && t === window.__lfActiveCard && !(e.relatedTarget && t.contains(e.relatedTarget))) { window.__lfActiveCard = null; lfKick(); }
+};
+['mouseover', 'mouseout', 'focusin', 'focusout'].forEach(function (ev) { document.addEventListener(ev, lfSetActive); });
 document.addEventListener('click', lfKick);
 document.addEventListener('visibilitychange', lfKick);
 window.addEventListener('pageshow', lfKick);
