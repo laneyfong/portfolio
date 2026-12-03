@@ -213,6 +213,11 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <video src="/media/lab-box-loop.mp4" poster="/media/lab-box-poster.webp" autoplay="true" loop="true" muted="true" playsinline="true" preload="auto" aria-label="A pastel blind box with a star on the front, turning slowly" style="display: block; width: 100%; height: auto; aspect-ratio: {{ e.ratio }}; object-fit: cover; pointer-events: none"></video>
 </span>
 </sc-if>
+<sc-if value="{{ e.isVid }}" hint-placeholder-val="{{ false }}">
+<span class="lf-wipe" style="display: block; overflow: hidden; border-radius: 8px; border: 1px solid rgba(31, 31, 31, 0.08); background: #EFEDEA">
+<video src="{{ e.vid }}" poster="{{ e.poster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="metadata" aria-label="{{ e.alt }}" style="display: block; width: 100%; height: auto; aspect-ratio: {{ e.ratio }}; object-fit: cover; pointer-events: none"></video>
+</span>
+</sc-if>
 <sc-if value="{{ e.noImg }}" hint-placeholder-val="{{ false }}">
 <span class="lf-wipe" style="display: flex; align-items: center; justify-content: center; aspect-ratio: {{ e.ratio }}; border-radius: 8px; background: none; border: 1px dashed #D5D1CC; color: #6E6A66">[Capture]</span>
 </sc-if>
@@ -335,6 +340,11 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 <dc-import name="AdBudget" hint-size="100%,520px"></dc-import>
 </div>
 </sc-if>
+<sc-if value="{{ cur.isVid }}" hint-placeholder-val="{{ false }}">
+<div class="lf-rv" style="width: 100%; display: flex; justify-content: center; animation-delay: 0.25s">
+<video src="{{ cur.vid }}" poster="{{ cur.poster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="auto" aria-label="{{ cur.alt }}" style="display: block; width: auto; max-width: min(100%, 860px); max-height: 78vh; aspect-ratio: {{ cur.vidRatio }}; border-radius: 10px; background: #EFEDEA; box-shadow: 0 24px 64px rgba(31, 31, 31, 0.16)"></video>
+</div>
+</sc-if>
 <sc-if value="{{ cur.noImg }}" hint-placeholder-val="{{ false }}">
 <div style="width: 100%; max-width: 920px; aspect-ratio: 3 / 2; border-radius: 10px; border: 1px dashed #B9B4AE; display: flex; align-items: center; justify-content: center; color: #6E6A66">[Prototype or recording]</div>
 </sc-if>
@@ -454,6 +464,33 @@ tests: [
 { k: 'Do they feel in control?', v: 'See where they set the budget, and whether the guardrail line changes how comfortable they feel.' },
 { k: 'Did it hold up?', v: 'After a week, compare the estimate with the orders they got, and see whether they keep, raise or lower their budget.' }
 ]
+},
+{
+title: 'RC car', cat: 'Physical \u00b7 Hardware',
+desc: 'A remote-control car built with an Arduino, in the woodshop and on the laser cutter.',
+long: 'A remote-control car built with an Arduino, in the woodshop and on the laser cutter, with its parts drawn in Adobe Illustrator.',
+img: '', alt: 'A small wooden remote-control car driving across a workshop floor',
+vid: '/media/studio-rc-car.mp4', poster: '/media/studio-rc-car-poster.webp', vidRatio: '16 / 9',
+rows: [
+{ k: 'Type', v: 'Physical prototype' },
+{ k: 'Built with', v: 'Arduino, woodshop, laser cutter' },
+{ k: 'Designed in', v: 'Adobe Illustrator' }
+],
+span: 'span 1', ratio: '1 / 1'
+},
+{
+title: 'MindDump', cat: 'Physical \u00b7 Wellbeing',
+desc: 'On-the-go journaling by speaking, to help with cognitive overload.',
+long: 'On-the-go journaling through speaking. What you say is turned into text, connected to your notes and analysed for how you\u2019re feeling, to help with cognitive overload.',
+img: '', alt: 'A handheld MindDump prototype being held up and used in a classroom',
+vid: '/media/studio-mind-dump.mp4', poster: '/media/studio-mind-dump-poster.webp', vidRatio: '9 / 16',
+rows: [
+{ k: 'Type', v: 'Physical prototype' },
+{ k: 'Input', v: 'Speech' },
+{ k: 'Built with', v: 'Mic, Arduino, circuit board, 3D printing' },
+{ k: 'Helps with', v: 'Cognitive overload' }
+],
+span: 'span 1', ratio: '1 / 1'
 }
 ];
 var n = DATA.length;
@@ -468,6 +505,7 @@ num: ('0' + (i + 1)).slice(-2),
 span: d.span || 'span 1',
 ratio: d.ratio || '3 / 2',
 hasImg: !!d.img,
+isVid: !!d.vid,
 isLive: d.live === true,
 isBox: d.live === 'box',
 isRm: d.live === 'rm',
@@ -477,7 +515,7 @@ isAd: d.live === 'ad',
 hasTests: !!(d.tests && d.tests.length),
 tests: d.tests || [],
 plainTile: d.live !== 'rm' && d.live !== 'ld' && d.live !== 'nav' && d.live !== 'ad',
-noImg: !d.img && !d.live,
+noImg: !d.img && !d.live && !d.vid,
 aria: 'Open ' + d.title,
 open: function (e) {
 var frame = e.currentTarget.querySelector('img') || e.currentTarget.querySelector('span') || e.currentTarget;
