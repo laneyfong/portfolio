@@ -111,6 +111,7 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 .lf-h1{max-width:860px !important;text-wrap:balance !important;font-size:clamp(22px,1.75vw,25px) !important;line-height:1.2 !important;letter-spacing:-.03em !important}
 .lf-bento{gap:24px !important}
 .lf-bento>.lf-tile{grid-column:auto !important}
+@media (min-width:701px){.lf-bento>.lf-tile[aria-label="Open Expressive Origami"]{grid-column:1 / -1 !important}.lf-bento>.lf-tile[aria-label="Open Expressive Origami"] .lf-wipe{aspect-ratio:21 / 9 !important}.lf-bento>.lf-tile[aria-label="Open Expressive Origami"] video{width:100% !important;height:100% !important;aspect-ratio:auto !important;object-fit:cover;object-position:50% 60%}}
 .lf-bento .lf-wipe{display:block !important;position:relative;flex:none !important;aspect-ratio:3 / 2;overflow:hidden}
 .lf-bento .lf-wipe>video{position:absolute;inset:0;width:100% !important;height:100% !important;aspect-ratio:auto !important}
 .lf-bento .lf-wipe>div{position:absolute !important;left:0;top:50%;width:552px !important;margin:0 !important;transform:translateY(-50%);zoom:.69}
@@ -491,6 +492,21 @@ rows: [
 { k: 'Helps with', v: 'Cognitive overload' }
 ],
 span: 'span 1', ratio: '1 / 1'
+},
+{
+title: 'Expressive Origami', cat: 'Physical \u00b7 Motion',
+desc: 'A wave of motion through pleated paper.',
+long: 'A wave of motion through pleated paper. Diagonal pleats give the paper dimension, and a servo turns a metal wire beneath it so the folds ripple like a wave, inspired by whale machines.',
+img: '', alt: 'A pleated white origami wave rippling on a small stand, driven by a servo underneath',
+vid: '/media/studio-origami.mp4', poster: '/media/studio-origami-poster.webp', vidRatio: '16 / 9',
+rows: [
+{ k: 'Type', v: 'Physical prototype' },
+{ k: 'Built with', v: 'Arduino (Romeo BLE mini), servo motor, metal wire' },
+{ k: 'Materials', v: 'Paper, cardboard, wooden sticks' },
+{ k: 'Class', v: 'DES INV 22' },
+{ k: 'Year', v: '2023' }
+],
+span: 'span 2', ratio: '21 / 9'
 }
 ];
 var n = DATA.length;
