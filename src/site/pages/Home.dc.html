@@ -118,13 +118,13 @@ nav a:hover span{border-bottom-style:solid;border-bottom-color:#1F1F1F}
 .lf-labtile-off{display:none !important}
 @media (max-width:640px){.lf-labstrip{grid-template-columns:minmax(0,1fr)}}
 .lf-labtile{display:block;color:inherit;text-decoration:none}
-.lf-labframe{position:relative;display:block;aspect-ratio:3 / 2;border-radius:6px;overflow:hidden;background:#F3F3F1;box-shadow:inset 0 0 0 1px rgba(31,31,31,.05);transition:transform .45s cubic-bezier(.23,1,.32,1),box-shadow .45s ease}
+.lf-labframe{position:relative;display:block;aspect-ratio:3 / 2;border-radius:6px;overflow:hidden;background:#F3F3F1;box-shadow:none;transition:transform .45s cubic-bezier(.23,1,.32,1),box-shadow .45s ease}
 .lf-labzoom{position:absolute;left:0;right:0;top:50%;display:block;transform:translateY(-50%);zoom:.78;pointer-events:none}
 .lf-labzoom-nav{top:auto;bottom:0;transform:none}
 .lf-labzoom:not(.lf-labzoom-nav){top:0;bottom:0;transform:none}
 .lf-labzoom>.rm-frame,.lf-labzoom>.ld,.lf-labzoom>.ab{height:100% !important}
 .lf-labzoom-ad>.ab{padding:14px 18px}
-.lf-labtile:hover .lf-labframe{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(31,31,31,.05),0 14px 30px -18px rgba(31,31,31,.3)}
+.lf-labtile:hover .lf-labframe{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(31,31,31,.3)}
 .lf-labtile:focus-visible{outline:2px solid #3F6C9B;outline-offset:4px;border-radius:6px}
 .lf-shot{opacity:0;animation-timing-function:cubic-bezier(.33,0,.2,1);animation-iteration-count:infinite;animation-fill-mode:both;will-change:opacity,transform}
 .lf-shot:first-child{opacity:1}
