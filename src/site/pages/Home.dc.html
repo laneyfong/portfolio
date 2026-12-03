@@ -431,7 +431,7 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 <sc-for list="{{ shown }}" as="b" hint-placeholder-count="6">
 <div class="lf-sr" id="{{ b.anchor }}" style="box-sizing: border-box; width: 100%; max-width: {{ b.maxw }}; margin: {{ b.mt }} auto 0">
 <sc-if value="{{ b.isReel }}" hint-placeholder-val="{{ false }}"><div style="max-width: 560px; margin: 0 auto 28px; padding-top: 20px; border-top: 1px solid #E9E6E2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; color: #6E6A66"><span>The story in a minute</span><span style="font-size: 14px; color: #A8A39D">Turn sound on for the full effect</span></div>
-<div style="position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3 / 2; background: #F3F5F8; box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.05)"><video class="lf-reel" src="{{ cur.reel }}" poster="{{ cur.reelPoster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="metadata" disablepictureinpicture="true" aria-label="{{ cur.reelAlt }}" style="display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none"></video>
+<div style="position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3 / 2; background: #F3F5F8; box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.05)"><video class="lf-reel" src="{{ cur.reel }}" poster="{{ cur.reelPoster }}" loop="true" muted="true" playsinline="true" preload="metadata" disablepictureinpicture="true" aria-label="{{ cur.reelAlt }}" style="display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none"></video>
 <button type="button" class="lf-snd" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}" aria-label="{{ soundLabel }}"><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></sc-if><span>{{ soundText }}</span></button></div>
 </sc-if>
 <sc-if value="{{ b.isSign }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 14px; color: #A8A39D"><span style="flex: 0 0 28px; height: 1px; background: #E9E6E2"></span><span style="font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 400; font-size: 17px; line-height: 1; letter-spacing: 0.14em; color: #6E6A66">{{ b.text }}</span></div></sc-if>
@@ -649,7 +649,7 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 <sc-if value="{{ isTldr }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ cur.hasReel }}" hint-placeholder-val="{{ false }}">
 <div class="lf-sr" style="box-sizing: border-box; width: 100%; max-width: 1020px; margin: 88px auto 0">
 <div style="max-width: 560px; margin: 0 auto 28px; padding-top: 20px; border-top: 1px solid #E9E6E2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; color: #6E6A66"><span>The story in a minute</span><span style="font-size: 14px; color: #A8A39D">Turn sound on for the full effect</span></div>
-<div style="position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3 / 2; background: #F3F5F8; box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.05)"><video class="lf-reel" src="{{ cur.reel }}" poster="{{ cur.reelPoster }}" autoplay="true" loop="true" muted="true" playsinline="true" preload="metadata" disablepictureinpicture="true" aria-label="{{ cur.reelAlt }}" style="display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none"></video>
+<div style="position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3 / 2; background: #F3F5F8; box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.05)"><video class="lf-reel" src="{{ cur.reel }}" poster="{{ cur.reelPoster }}" loop="true" muted="true" playsinline="true" preload="metadata" disablepictureinpicture="true" aria-label="{{ cur.reelAlt }}" style="display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none"></video>
 <button type="button" class="lf-snd" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}" aria-label="{{ soundLabel }}"><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></sc-if><span>{{ soundText }}</span></button></div>
 </div>
 </sc-if></sc-if>
@@ -727,6 +727,19 @@ if (lfQueued) return; lfQueued = true;
 requestAnimationFrame(function () {
 lfQueued = false;
 if (document.hidden) return;
+var vh = window.innerHeight;
+// Sizzle reels wait until you reach them: start from the top once half is on screen, pause when you scroll away.
+var reels = document.querySelectorAll('video.lf-reel');
+for (var k = 0; k < reels.length; k++) {
+var rv = reels[k];
+lfPrime(rv);
+var rr = rv.getBoundingClientRect();
+var seen = rr.height > 0 ? (Math.min(rr.bottom, vh) - Math.max(rr.top, 0)) / rr.height : 0;
+if (seen >= 0.5) {
+if (!rv.__lfStarted) { rv.__lfStarted = true; try { rv.currentTime = 0; } catch (e) {} }
+if (rv.paused) { var rp = rv.play(); if (rp && rp.catch) rp.catch(function () {}); }
+} else if (seen <= 0.1 && !rv.paused) { rv.pause(); }
+}
 var vs = document.querySelectorAll('video[autoplay]');
 for (var i = 0; i < vs.length; i++) {
 var v = vs[i];
@@ -1188,7 +1201,7 @@ var on = !st.soundOn;
 v.muted = !on;
 if (on) {
 // first time on: start from the top so the hook is heard
-if (!self._heard) { v.currentTime = 0; self._heard = true; }
+if (!self._heard) { v.currentTime = 0; self._heard = true; v.__lfStarted = true; }
 var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
 }
 self.setState({ soundOn: on });
