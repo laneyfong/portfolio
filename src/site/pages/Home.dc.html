@@ -192,10 +192,19 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 .lf-tldr-t{color:#A8A39D;font-variant-numeric:tabular-nums}
 .lf-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(246,245,243,.5);-webkit-backdrop-filter:blur(16px) saturate(1.05);backdrop-filter:blur(16px) saturate(1.05);animation:lf-ovin .35s ease both;cursor:zoom-out}
 .lf-ov-box{position:relative;width:min(100%,calc((100vh - 120px) * 1.5),1120px);aspect-ratio:3 / 2;border-radius:14px;overflow:hidden;background:#F6F5F3;box-shadow:0 0 0 1px rgba(31,31,31,.06),0 40px 90px rgba(31,31,31,.22);cursor:default;animation:lf-ovbox .5s cubic-bezier(.23,1,.32,1) both}
-.lf-ov-x{position:fixed;top:20px;right:20px;z-index:61;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1F1F1F;box-shadow:0 0 0 1px rgba(31,31,31,.08),0 6px 18px rgba(31,31,31,.12);cursor:pointer}
-.lf-ov-x:hover{background:#F6F5F3}
+.lf-ov-x{position:fixed;top:20px;right:20px;z-index:61;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#E9E7E3;color:#4A4744;cursor:pointer;transition:background .2s ease}
+.lf-ov-x:hover{background:#DEDBD6;color:#1F1F1F}
 .lf-ov-x:focus-visible{outline:2px solid #3F6C9B;outline-offset:3px}
 @keyframes lf-ovin{from{opacity:0}to{opacity:1}}
+.lf-ov-cta{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px;animation:lf-ovcta .5s cubic-bezier(.23,1,.32,1) both}
+.lf-ov-btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#1F1F1F;font:inherit;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px rgba(31,31,31,.08),0 6px 18px rgba(31,31,31,.08);transition:transform .2s ease,box-shadow .2s ease}
+.lf-ov-btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(31,31,31,.12),0 10px 24px rgba(31,31,31,.12)}
+.lf-ov-btn-p{background:#1F1F1F;color:#fff}
+.lf-ov-btn:focus-visible,.lf-ov-again:focus-visible{outline:2px solid #3F6C9B;outline-offset:3px}
+.lf-ov-again{border:0;background:none;padding:0 6px;font:inherit;font-size:14px;color:#6E6A66;cursor:pointer;border-bottom:1px dotted #A8A39D}
+.lf-ov-cta ~ .lf-snd{display:none}
+@keyframes lf-ovcta{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.lf-ov-cta{bottom:4%;gap:6px}.lf-ov-btn{height:34px;padding:0 14px;font-size:13px}.lf-ov-again{font-size:12px}}
 @keyframes lf-ovbox{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lf-ov,.lf-ov-box{animation:none}}
 .lf-pb .lf-pb-label{margin:0 0 8px;font-weight:400;font-size:15px;line-height:24px;color:#1F1F1F}
@@ -317,7 +326,7 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 <section class="lf-rv lf-prof" aria-label="About Laney">
 <div class="lf-pb"><h1 class="lf-intro">Growth-minded product designer <span>building products people and businesses trust and come back to, from 0&nbsp;to&nbsp;1.</span></h1>
 <p class="lf-recent">Recent work with <span class="lf-pk">NVIDIA</span>, <span class="lf-pk">MyShake</span>, <span class="lf-pk">Sensitel</span>, <span class="lf-pk">Eximlabs</span></p>
-<button type="button" class="lf-tldr" onClick="{{ toggleIntro }}" aria-expanded="{{ introExpanded }}" aria-controls="lf-intro-player"><span class="lf-tldr-ic" aria-hidden="true"><sc-if value="{{ introClosed }}" hint-placeholder-val="{{ true }}"><svg width="9" height="10" viewBox="0 0 10 12"><path d="M1.5 1.6v8.8l7-4.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></sc-if></span><span>{{ introLabel }}</span><span class="lf-tldr-t">0:32</span></button>
+<button type="button" class="lf-tldr" onClick="{{ toggleIntro }}" aria-expanded="{{ introExpanded }}" aria-controls="lf-intro-player"><span class="lf-tldr-ic" aria-hidden="true"><sc-if value="{{ introClosed }}" hint-placeholder-val="{{ true }}"><svg width="9" height="10" viewBox="0 0 10 12"><path d="M1.5 1.6v8.8l7-4.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></sc-if></span><span>{{ introLabel }}</span><span class="lf-tldr-t">0:35</span></button>
 </div>
 
 </section>
@@ -385,7 +394,8 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 </button>
 </div>
 
-<sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><div class="lf-ov" id="lf-intro-player" role="dialog" aria-modal="true" aria-label="Laney Fong in 32 seconds" onClick="{{ introBackdrop }}"><button type="button" class="lf-ov-x" onClick="{{ closeIntro }}" aria-label="Close video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button><div class="lf-ov-box"><video class="lf-introv" src="/media/laney-intro.mp4" poster="/media/laney-intro-poster.webp" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="Laney Fong in 32 seconds: who I am, why me, and what I build" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+<sc-if value="{{ introOpen }}" hint-placeholder-val="{{ false }}"><div class="lf-ov" id="lf-intro-player" role="dialog" aria-modal="true" aria-label="Laney Fong in 35 seconds" onClick="{{ introBackdrop }}"><button type="button" class="lf-ov-x" onClick="{{ closeIntro }}" aria-label="Close video"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button><div class="lf-ov-box"><video class="lf-introv" src="/media/laney-intro.mp4" poster="/media/laney-intro-poster.webp" playsinline="true" preload="auto" disablepictureinpicture="true" aria-label="Laney Fong in 35 seconds: who I am, why me, and what I build" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+<sc-if value="{{ introEnded }}" hint-placeholder-val="{{ false }}"><div class="lf-ov-cta"><a class="lf-ov-btn lf-ov-btn-p" href="mailto:laneyrfong@gmail.com">Email me</a><button type="button" class="lf-ov-btn" onClick="{{ introSeeWork }}">See my work</button><button type="button" class="lf-ov-again" onClick="{{ introReplay }}">Watch again</button></div></sc-if>
 <button type="button" class="lf-snd" onClick="{{ toggleIntroSound }}" aria-pressed="{{ introSoundPressed }}" aria-label="{{ introSoundLabel }}"><sc-if value="{{ introSoundOn }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></sc-if><sc-if value="{{ introSoundOff }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></sc-if><span>{{ introSoundText }}</span></button></div></div></sc-if>
 
 <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
@@ -1069,6 +1079,7 @@ if (tries++ < 30) requestAnimationFrame(tick);
 menuOp: st.menuShown === false ? '0' : '1',
 menuTf: st.menuShown === false ? 'translateY(10px) scale(.97)' : 'none',
 introOpen: !!st.introOpen,
+introEnded: !!st.introEnded,
 introClosed: true,
 introExpanded: st.introOpen ? 'true' : 'false',
 introLabel: 'TL;DR me',
@@ -1089,19 +1100,21 @@ var tb = document.querySelector('.lf-tldr'); if (tb) tb.focus();
 self._introEsc = function (e) { if (e.key === 'Escape') self._closeIntro(); };
 document.addEventListener('keydown', self._introEsc);
 document.documentElement.style.overflow = 'hidden';
-self.setState({ introOpen: true, introSound: true });
+self.setState({ introOpen: true, introSound: true, introEnded: false });
 // the click allows sound: start from the top with sound on, fall back to muted if the browser says no
 var tries = 0;
 (function start() {
 var v = document.querySelector('video.lf-introv');
 if (!v) { if (tries++ < 30) requestAnimationFrame(start); return; }
 var x = document.querySelector('.lf-ov-x'); if (x) x.focus();
-v.currentTime = 0; v.muted = false;
+v.currentTime = 0; v.muted = false; v.loop = false; v.onended = function () { self.setState({ introEnded: true }); };
 var pr = v.play();
 if (pr && pr.catch) pr.catch(function () { v.muted = true; self.setState({ introSound: false }); v.play().catch(function () {}); });
 })();
 },
 closeIntro: function () { if (self._closeIntro) self._closeIntro(); },
+introReplay: function () { var v = document.querySelector('video.lf-introv'); if (!v) return; self.setState({ introEnded: false }); v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); },
+introSeeWork: function () { if (self._closeIntro) self._closeIntro(); setTimeout(function () { var w = document.querySelector('.lf-work'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
 introBackdrop: function (e) { if (e && e.target === e.currentTarget && self._closeIntro) self._closeIntro(); },
 toggleIntroSound: function () {
 var v = document.querySelector('video.lf-introv'); if (!v) return;
