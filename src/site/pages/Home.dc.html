@@ -710,6 +710,42 @@ html[data-lfrev] .lf-work>.lf-tile[data-tin] .lf-bside,html[data-lfrev] .lf-work
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
 componentDidMount() {
+// Mobile autoplay: React sets `muted` as a property, but iOS Safari checks the attribute before it will
+// autoplay. Mark every autoplay video muted + inline, then (re)start any that are on screen but paused:
+// on load, when new videos appear (case studies opening), on scroll, and on the first tap (Low Power Mode).
+if (!window.__lfAutoplay) {
+window.__lfAutoplay = true;
+var lfPrime = function (v) {
+if (v.__lfPrimed) return;
+v.__lfPrimed = true;
+v.muted = true; v.defaultMuted = true; v.playsInline = true;
+v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+};
+var lfQueued = false;
+var lfKick = function () {
+if (lfQueued) return; lfQueued = true;
+requestAnimationFrame(function () {
+lfQueued = false;
+if (document.hidden) return;
+var vs = document.querySelectorAll('video[autoplay]');
+for (var i = 0; i < vs.length; i++) {
+var v = vs[i];
+lfPrime(v);
+if (!v.paused) continue;
+var r = v.getBoundingClientRect();
+if (r.width === 0 || r.bottom < -200 || r.top > window.innerHeight + 200) continue;
+var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+}
+});
+};
+lfKick();
+new MutationObserver(lfKick).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('scroll', lfKick, { capture: true, passive: true });
+document.addEventListener('touchstart', lfKick, { passive: true });
+document.addEventListener('click', lfKick);
+document.addEventListener('visibilitychange', lfKick);
+window.addEventListener('pageshow', lfKick);
+}
 // Tile videos with data-loop-end loop between data-loop-start and data-loop-end,
 // so clips with a fade from/to black at either end loop without flashing black.
 if (window.__lfTrimLoop) return;
