@@ -143,11 +143,28 @@ html[data-rsrev] .rs-rv{opacity:1 !important;transform:none !important;transitio
 </div>
 </section>
 </div>
-<div class="lf-askend" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 24px; color: #6E6A66"><span>Questions about my work?</span><button type="button" data-ask="1" aria-haspopup="dialog" style="min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; letter-spacing: inherit; color: #3F6C9B"><span style="border-bottom: 1px dotted #3F6C9B">Ask LLManey</span></button></div>
 </main>
 <div class="lf-topright"><a href="/resume" aria-current="page"><span style="border-bottom: 1px solid #1F1F1F">Resume</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l7-7"></path><path d="M5 3.5h5.5V9"></path></svg></a></div>
 </div>
 
+<div aria-hidden="true" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; height: 96px; pointer-events: none">
+<div style="position: absolute; inset: 0; backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%)"></div>
+<div style="position: absolute; inset: 0; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to bottom, transparent 14%, #000 38%); -webkit-mask-image: linear-gradient(to bottom, transparent 14%, #000 38%)"></div>
+<div style="position: absolute; inset: 0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask-image: linear-gradient(to bottom, transparent 30%, #000 58%); -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 58%)"></div>
+<div style="position: absolute; inset: 0; backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); mask-image: linear-gradient(to bottom, transparent 46%, #000 76%); -webkit-mask-image: linear-gradient(to bottom, transparent 46%, #000 76%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(255, 255, 255, 0.8) 100%)"></div>
+</div>
+
+<div data-ask-dock="1" style="position: fixed; left: 0; right: 0; bottom: 20px; z-index: 11; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.23,1,.32,1)">
+<div class="lf-dockrow" style="box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; justify-content: center; column-gap: 56px">
+<div class="lf-dock-sp" style="flex: 0 0 152px"></div>
+<div style="flex: 1 1 400px; min-width: 0; max-width: 800px; display: flex; justify-content: center">
+<button type="button" data-ask="1" aria-haspopup="dialog" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; line-height: 22px; letter-spacing: inherit; color: #3F6C9B">
+<span style="border-bottom: 1px dotted #3F6C9B">Ask LLManey</span>
+</button>
+</div>
+</div>
+</div>
 
 
 <dc-import name="AskLLManey" start-open="{{ false }}" hint-size="0px,0px"></dc-import>
