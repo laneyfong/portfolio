@@ -153,12 +153,8 @@ header.lf-side nav[aria-label="Primary"] a{padding:10px 0 !important}
 
 <main style="flex: 1 1 400px; min-width: 0; max-width: 800px; display: flex; flex-direction: column; gap: 28px">
 
-<section class="lf-rv" style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px">
-
-<h1 class="lf-h1" style="margin: 0; max-width: 620px; font-weight: 400; font-size: clamp(18px, calc(1.8vw - 1px), 20px); line-height: 1.3; letter-spacing: -0.025em; color: #1F1F1F">Experiments in motion, interaction and accessibility: <span style="color: #6E6A66">small things I build to find out how they should feel.</span></h1>
-</section>
-
-<section class="lf-rv" aria-label="Experiments" style="display: flex; flex-direction: column; gap: 28px; padding-top: 12px; animation-delay: 0.08s">
+<section class="lf-rv" aria-labelledby="lf-studio-h" style="display: flex; flex-direction: column; gap: 28px">
+<h1 id="lf-studio-h" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0">Studio: experiments in motion, interaction and accessibility</h1>
 
 <div class="lf-bento">
 <sc-for list="{{ experiments }}" as="e" hint-placeholder-count="3">
